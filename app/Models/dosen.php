@@ -12,6 +12,7 @@ class dosen extends Model
     protected $fillable = [
         'nama',
         'nid',
-        'MataKuliah'
+        'MataKuliah',
+        'alamat'
     ];
 }

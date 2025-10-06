@@ -24,10 +24,32 @@
                                class="border rounded w-full px-3 py-2">
                     </div>
 
-                    <button type="submit"
+                    <div class="mb-4">
+                        <label class="block text-white">Kelas</label>
+                        <select name="kelas_id" class="border rounded w-full px-3 py-2">
+                        <option value="">-- Pilih Kelas --</option>
+                        @foreach($kelas as $kls)
+                        <option value="{{ $kls->id }}" {{ $mhs->kelas_id == $kls->id ? 'selected' : '' }}>
+                        {{ $kls->nama_kelas }}
+                    </option>
+                    @endforeach
+                </select>
+            </div>
+                    {{-- Tombol Simpan --}}
+                        <button type="submit"
+                                class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                            Update
+                        </button>
+
+                        {{-- Tombol Batal --}}
+                        <a href="{{ route('matakuliah.index') }}"
+                           class="ml-2 px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">
+                            Batal
+                        </a>
+                    <!-- <button type="submit"
                             class="px-4 py-2 bg-blue-600 text-white rounded">
                         Update
-                    </button>
+                    </button> -->
                 </form>
             </div>
         </div>

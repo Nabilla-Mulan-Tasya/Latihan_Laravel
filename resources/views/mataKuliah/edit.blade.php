@@ -9,7 +9,7 @@
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
-                    <h3 class="font-semibold text-lg mb-4">Form Edit MataKuliah</h3>
+                    <h2 class="font-semibold text-lg mb-4">Form Edit Mata Kuliah</h2>
 
                     <form method="POST" action="{{ route('matakuliah.update', $mk->id) }}" class="space-y-4">
                         @csrf
@@ -17,7 +17,7 @@
 
                         {{-- Input Nama MataKuliah --}}
                         <div>
-                            <label class="block text-sm font-medium mb-1">Nama MataKuliah</label>
+                            <label class="block text-sm font-medium mb-1">Nama Mata Kuliah</label>
                             <input type="text" name="matkul" value="{{ old('matkul', $mk->matkul) }}"
                                    class="border-gray-300 rounded-md w-full text-black">
                         </div>

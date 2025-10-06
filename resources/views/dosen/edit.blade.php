@@ -29,10 +29,23 @@
                                class="border rounded w-full px-3 py-2">
                     </div>
 
+                    <div class="mb-4">
+                        <label class="block text-white">Alamat</label>
+                        <input type="text" name="alamat" value="{{ old('alamat', $dsn->alamat) }}"
+                        class="border rounded w-full px-3 py-2">
+                    </div>
+
+                    {{-- Tombol Simpan --}}
                     <button type="submit"
-                            class="px-4 py-2 bg-blue-600 text-white rounded">
+                        class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
                         Update
                     </button>
+
+                    {{-- Tombol Batal --}}
+                    <a href="{{ route('matakuliah.index') }}"
+                        class="ml-2 px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">
+                        Batal
+                    </a>
                 </form>
             </div>
         </div>

@@ -15,8 +15,15 @@ class DosenController extends Controller
 
     public function store(Request $request)
     {
-        dosen::create($request->only('nama', 'nid','MataKuliah'));
-        return redirect()->back();
+    $request->validate([
+       'nama' => 'required|string|max:100',
+        'nid' => 'required|string|max:50',
+        'MataKuliah' => 'required|string|max:100',
+        'alamat' => 'required|string|max:255',
+    ]);
+
+    dosen::create($request->only('nama', 'nid','MataKuliah','alamat'));
+    return redirect()->back();
     }
 
 // Edit
@@ -32,11 +39,12 @@ public function update(Request $request, $id)
     $request->validate([
         'nama' => 'required',
         'nid'  => 'required',
-        'MataKuliah'  => 'required'
+        'MataKuliah'  => 'required',
+        'alamat' => 'required'
     ]);
 
     $dsn = dosen::findOrFail($id);
-    $dsn->update($request->only('nama', 'nid','MataKuliah'));
+    $dsn->update($request->only('nama', 'nid','MataKuliah', 'alamat'));
 
     return redirect()->route('dosen.index')
                      ->with('success', 'Data berhasil diupdate!');

@@ -16,10 +16,17 @@
                         @csrf
                         <input type="text" name="nama" placeholder="Nama"
                                class="border-gray-300 rounded-md w-full text-black">
+
                         <input type="text" name="nid" placeholder="NID"
                                class="border-gray-300 rounded-md w-full text-black">
-                               <input type="text" name="MataKuliah" placeholder="MataKuliah"
+
+                        {{-- ✅ perhatikan: tidak boleh ada spasi di name --}}
+                        <input type="text" name="MataKuliah" placeholder="Mata Kuliah"
                                class="border-gray-300 rounded-md w-full text-black">
+
+                        <input type="text" name="alamat" placeholder="Alamat"
+                               class="border-gray-300 rounded-md w-full text-black">
+
                         <button type="submit"
                                 class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
                             Simpan
@@ -38,7 +45,8 @@
                                 <th class="px-4 py-2 border text-center">No</th>
                                 <th class="px-4 py-2 border">Nama</th>
                                 <th class="px-4 py-2 border">NID</th>
-                                <th class="px-4 py-2 border">Mata kuliah</th>
+                                <th class="px-4 py-2 border">Mata Kuliah</th>
+                                <th class="px-4 py-2 border">Alamat</th>
                                 <th class="px-4 py-2 border text-center">Aksi</th>
                             </tr>
                         </thead>
@@ -48,16 +56,14 @@
                                     <td class="border px-4 py-2 text-center">{{ $loop->iteration }}</td>
                                     <td class="border px-4 py-2">{{ $dsn->nama }}</td>
                                     <td class="border px-4 py-2">{{ $dsn->nid }}</td>
-                                    <td class="border px-4 py-2">{{ $dsn->MataKuliah }}</td>
-                                    <td class="border px-4 py-2 text-center">
+                                    <td class="border px-4 py-2">{{ $dsn->MataKuliah }}</td> {{-- ✅ sesuai DB --}}
+                                    <td class="border px-4 py-2">{{ $dsn->alamat }}</td>
 
-                                        {{-- Tombol Edit --}}
+                                    <td class="border px-4 py-2 text-center">
                                         <a href="{{ route('dosen.edit', $dsn->id) }}"
                                            class="inline-block px-3 py-1 bg-yellow-500 text-white rounded">
                                            Edit
                                         </a>
-
-                                        {{-- Tombol Delete --}}
                                         <form action="{{ route('dosen.destroy', $dsn->id) }}"
                                               method="POST" class="inline-block">
                                             @csrf
@@ -68,7 +74,6 @@
                                                 Delete
                                             </button>
                                         </form>
-
                                     </td>
                                 </tr>
                             @endforeach
@@ -76,7 +81,6 @@
                     </table>
                 </div>
             </div>
-
         </div>
     </div>
 </x-app-layout>
