@@ -28,6 +28,19 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        $user = Auth::user();
+        // Redirect berdasarkan role 
+        if ($user->role === 'admin') {
+            return redirect()->route('dashboard');
+        }
+
+        // if ($user->role === 'user') {
+        //     return redirect()->route('dashboard');
+        // }
+
+        // Default untuk user biasa -> ke halaman step1 
+        return redirect()->route('ekyc.step1');
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 
