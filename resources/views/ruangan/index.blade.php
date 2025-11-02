@@ -15,11 +15,12 @@
                     <form method="POST" action="{{ route('ruangan.store') }}" class="space-y-4">
                         @csrf
                         <input type="text" name="kode" placeholder="Kode Ruangan"
-                               class="border-gray-300 rounded-md w-full">
+                            class="border-gray-300 rounded-md w-full text-black">
                         <input type="text" name="nama" placeholder="Nama Ruangan"
-                               class="border-gray-300 rounded-md w-full">
+                            class="border-gray-300 rounded-md w-full text-black">
                         <input type="number" name="kapasitas" placeholder="Kapasitas"
-                               class="border-gray-300 rounded-md w-full">
+                            class="border-gray-300 rounded-md w-full text-black">
+
                         <button type="submit"
                                 class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
                             Simpan

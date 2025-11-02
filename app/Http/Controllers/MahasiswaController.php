@@ -38,24 +38,33 @@ class MahasiswaController extends Controller
 
     // ✅ Edit
     public function edit($id)
-    {
-        $mhs = Mahasiswa::findOrFail($id);
-        return view('mahasiswa.edit', compact('mhs'));
-    }
+{
+    $mhs = Mahasiswa::findOrFail($id);
+    $kelas = Kelas::all(); // tambahkan ini agar kelas tersedia di view
+
+    return view('mahasiswa.edit', compact('mhs', 'kelas'));
+}
+
 
     // ✅ Update
-    public function update(Request $request, $id)
-    {
-        $request->validate([
-            'nama' => 'required',
-            'nim'  => 'required'
-        ]);
+   public function update(Request $request, $id)
+{
+    $request->validate([
+        'nama' => 'required|string|max:255',
+        'nim'  => 'required|string|max:50',
+        'kelas_id' => 'required|exists:kelas,id'
+    ]);
 
-        $mhs = Mahasiswa::findOrFail($id);
-        $mhs->update($request->only('nama','nim'));
+    $mhs = Mahasiswa::findOrFail($id);
+    $mhs->update([
+        'nama' => $request->nama,
+        'nim' => $request->nim,
+        'kelas_id' => $request->kelas_id
+    ]);
 
-        return redirect()->route('mahasiswa.index')->with('success','Data berhasil diupdate!');
-    }
+    return redirect()->route('mahasiswa.index')->with('success','Data berhasil diupdate!');
+}
+
 
     // ✅ Delete
     public function destroy($id)

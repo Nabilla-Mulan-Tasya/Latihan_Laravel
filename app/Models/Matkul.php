@@ -11,6 +11,7 @@ class Matkul extends Model
     protected $fillable = [
             'kode',
             'nama',
-            'sks'
+            'sks',
+            'semester'
     ];
 }

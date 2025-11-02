@@ -11,8 +11,8 @@
         <form action="{{ route('ekyc.step2.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
             <div>
-                <label class="block font-medium text-sm text-gray-700 dark:text-gray-300">Foto KTP</label>
-                <input type="file" name="file_ktp" accept="image/*" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                <label class="block font-medium text-sm text-dark-700 dark:text-dark-300">Foto KTP</label>
+                <input type="file" name="file_ktp" accept="image/*" class="mt-1 block w-full border-dark-300 rounded-md shadow-sm">
                 @if($data && $data->file_ktp)
                     <p class="text-sm mt-1 text-gray-500">Sudah upload: {{ basename($data->file_ktp) }}</p>
                 @endif
@@ -22,8 +22,8 @@
                 @endif
             </div>
             <div>
-                <label class="block font-medium text-sm text-gray-700 dark:text-gray-300">Selfie dengan KTP</label>
-                <input type="file" name="file_selfie" accept="image/*" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                <label class="block font-medium text-sm text-dark-700 dark:text-dark-300">Selfie dengan KTP</label>
+                <input type="file" name="file_selfie" accept="image/*" class="mt-1 block w-full border-dark-300 rounded-md shadow-sm">
                 @if($data && $data->file_selfie)
                     <p class="text-sm mt-1 text-gray-500">Sudah upload: {{ basename($data->file_selfie) }}</p>
                 @endif

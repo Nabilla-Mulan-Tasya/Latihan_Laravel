@@ -25,9 +25,11 @@ class MatkulController extends Controller
             'nama' => 'required|string|max:100',
             'kode' => 'required|string|max:50|unique:matkul,kode',
             'sks'  => 'required|integer|min:1|max:6',
+            'semester' => 'required|integer|min:1|max:8',
+
         ]);
 
-        Matkul::create($request->only(['nama','kode','sks']));
+        Matkul::create($request->only(['nama','kode','sks', 'semester']));
 
         return redirect()->route('matkul.index')
                          ->with('success', 'Matkul berhasil ditambahkan.');
@@ -53,9 +55,10 @@ class MatkulController extends Controller
             'nama' => 'required|string|max:100',
             'kode' => 'required|string|max:50|unique:matkul,kode,' . $matkul->id,
             'sks'  => 'required|integer|min:1|max:6',
+             'semester' => 'required|integer|min:1|max:8',
         ]);
 
-        $matkul->update($request->only(['nama','kode','sks']));
+        $matkul->update($request->only(['nama','kode','sks', 'semester']));
 
         return redirect()->route('matkul.index')
                          ->with('success', 'Data matkul berhasil diupdate.');

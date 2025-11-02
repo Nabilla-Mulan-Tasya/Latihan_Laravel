@@ -9,26 +9,27 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
             {{-- Form Tambah Mahasiswa --}}
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg mb-6">
+            <div class="bg-dark dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg mb-6">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
                     <h3 class="font-semibold text-lg mb-4">Tambah Mahasiswa</h3>
                     <form method="POST" action="{{ route('mahasiswa.store') }}" class="space-y-4">
-                        @csrf
-                        <input type="text" name="nama" placeholder="Nama"
-                               class="border-gray-300 rounded-md w-full">
-                        <input type="text" name="nim" placeholder="NIM"
-                               class="border-gray-300 rounded-md w-full">
-                        <select name="kelas_id" class="border-gray-300 rounded-md w-full">
-                            <option value="">-- Pilih Kelas --</option>
-                            @foreach($kelas as $kls)
-                                <option value="{{ $kls->id }}">{{ $kls->nama_kelas }}</option>
-                            @endforeach
-                        </select>
-                        <button type="submit"
-                                class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-                            Simpan
-                        </button>
-                    </form>
+                    <form method="POST" action="{{ route('mahasiswa.store') }}" class="space-y-4">
+                    @csrf
+                    <input type="text" name="nama" placeholder="Nama"
+                        class="border-gray-300 rounded-md w-full text-black">
+                    <input type="text" name="nim" placeholder="NIM"
+                        class="border-gray-300 rounded-md w-full text-black">
+                    <select name="kelas_id" class="border-gray-300 rounded-md w-full text-black">
+                        <option value="">-- Pilih Kelas --</option>
+                        @foreach($kelas as $kls)
+                            <option value="{{ $kls->id }}">{{ $kls->nama_kelas }}</option>
+                        @endforeach
+                    </select>
+                    <button type="submit"
+                            class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                        Simpan
+                    </button>
+                </form>
                 </div>
             </div>
 

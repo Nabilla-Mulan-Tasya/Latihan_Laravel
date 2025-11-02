@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('kode')->unique();
             $table->string('nama');
             $table->integer('sks')->default(3);
+            $table->integer('semester')->default(8);
             $table->timestamps();
         });
     }

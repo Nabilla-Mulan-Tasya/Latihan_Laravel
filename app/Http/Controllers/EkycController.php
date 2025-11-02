@@ -5,9 +5,12 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\EkycRegistration;
 use Illuminate\Support\Facades\Auth;
+use App\Models\MasterAlamat;
+
 
 class EkycController extends Controller
 {
+    // step1
     public function step1()
     {
         // Ambil data draft user jika sudah ada
@@ -57,6 +60,7 @@ class EkycController extends Controller
         return view('ekyc.step2', compact('data'));
     }
 
+    // step2
     public function storeStep2(Request $request)
     {
         $validated = $request->validate([
@@ -80,6 +84,7 @@ class EkycController extends Controller
         // return back()->with('success', 'Data tersimpan');
     }
 
+    //step3
     public function showStep3()
     {
         $data = \App\Models\EkycRegistration::where('user_id', auth()->id())->first();
@@ -112,7 +117,36 @@ class EkycController extends Controller
 
         $data->save();
 
-        return redirect()->route('ekyc.step3')->with('success', 'Data pendidikan berhasil disimpan');
+        //return redirect()->route('ekyc.step3')->with('success', 'Data pendidikan berhasil disimpan');
+    
+        return redirect()->route('ekyc.step4')->with('success', 'Step 3 tersimpan.');
     }
+
+    // step4
+        public function showStep4()
+    {
+    $data = \App\Models\EkycRegistration::where('user_id', auth()->id())->first();
+
+    // Ambil semua data alamat via model
+    $alamatList = MasterAlamat::all();
+
+    // Ambil provinsi untuk dropdown pertama
+    $provinsiList = MasterAlamat::select('provinsi')->distinct()->pluck('provinsi');
+    $kotaList = [];
+    $kecamatanList = [];
+
+    if ($data && $data->provinsi) {
+        $kotaList = MasterAlamat::where('provinsi', $data->provinsi)
+            ->select('kota')->distinct()->pluck('kota');
+    }
+
+    if ($data && $data->kota) {
+        $kecamatanList = MasterAlamat::where('kota', $data->kota)
+            ->select('kecamatan')->distinct()->pluck('kecamatan');
+    }
+
+    return view('ekyc.step4', compact('data', 'alamatList', 'provinsiList', 'kotaList', 'kecamatanList'));
+}
+
 
 }
