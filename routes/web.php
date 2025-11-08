@@ -50,11 +50,11 @@ Route::get('/dashboard', function () {
     Route::delete('/dosen{id}', [DosenController::class,'destroy'])->name('dosen.destroy');
 });
 
-// register
-Route::get('/register-mahasiswa', [StudentRegisterController::class, 'showRegistrationForm'])
-    ->name('register.mahasiswa');
+    // register
+    Route::get('/register-mahasiswa', [StudentRegisterController::class, 'showRegistrationForm'])
+        ->name('register.mahasiswa');
 
-Route::post('/register-mahasiswa', [StudentRegisterController::class, 'register']);
+    Route::post('/register-mahasiswa', [StudentRegisterController::class, 'register']);
 
     // step1
     Route::middleware(['auth'])->prefix('ekyc')->group(function () {
@@ -72,7 +72,9 @@ Route::post('/register-mahasiswa', [StudentRegisterController::class, 'register'
     // step4
     Route::get('/ekyc/step4', [App\Http\Controllers\EkycController::class, 'showStep4'])->name('ekyc.step4');
     Route::post('/ekyc/step4', [App\Http\Controllers\EkycController::class, 'storeStep4'])->name('ekyc.storeStep4');
-
+    
+    // step5
+    Route::get('/ekyc/step5', [App\Http\Controllers\EkycController::class, 'step5'])->name('ekyc.step5');
 });
 
 require __DIR__.'/auth.php';

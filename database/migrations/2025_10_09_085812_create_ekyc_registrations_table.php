@@ -23,6 +23,13 @@ return new class extends Migration
             $table->string('file_kk')->nullable();
             $table->string('file_ijazah')->nullable();
             $table->string('file_selfie')->nullable();
+            $table->string('alamatDomisili')->nullable();
+            $table->string('provinsi')->nullable();
+            $table->string('kota')->nullable();
+            $table->string('kecamatan')->nullable();
+            $table->string('kode_pos')->nullable();
+            $table->string('nama_ibu_kandung')->nullable();
+            $table->string('referensi')->nullable();
             $table->enum('status', ['draft', 'submitted'])->default('draft');
             $table->timestamps();
 

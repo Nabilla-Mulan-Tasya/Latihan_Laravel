@@ -15,7 +15,7 @@ class EkycController extends Controller
     {
         // Ambil data draft user jika sudah ada
         $ekyc = EkycRegistration::where('user_id', Auth::id())
-                ->where('status', 'draft')
+               // ->where('status', 'draft')
                 ->first();
 
         // Simpan session agar bisa lanjut ke step berikutnya
@@ -28,6 +28,14 @@ class EkycController extends Controller
 
     public function storeStep1(Request $request)
     {
+        // jika sudah disimpan, maka akan secra otomatis
+        $ekyc = EkycRegistration::where('user_id', auth()->id())->first();
+
+        if ($ekyc && $ekyc->status == 'submitted') {
+            return redirect()->route('ekyc.step3')
+                ->with('info', 'Data sudah final, tidak bisa diubah lagi.');
+        }
+
         $request->validate([
             'nama' => 'required|string|max:100',
             'nik' => 'required|string|max:20',
@@ -50,7 +58,7 @@ class EkycController extends Controller
         );
 
         session(['ekyc_id' => $ekyc->id]);
-
+        
         return redirect()->route('ekyc.step2')->with('success', 'Data pribadi disimpan, lanjut ke langkah berikutnya.');
     }
 
@@ -63,6 +71,13 @@ class EkycController extends Controller
     // step2
     public function storeStep2(Request $request)
     {
+        // jika sudah disimpan, maka akan secra otomatis
+        $ekyc = EkycRegistration::where('user_id', auth()->id())->first();
+
+        if ($ekyc && $ekyc->status == 'submitted') {
+            return redirect()->route('ekyc.step3')
+                ->with('info', 'Data sudah final, tidak bisa diubah lagi.');
+        }
         $validated = $request->validate([
             'file_ktp' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'file_selfie' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
@@ -93,6 +108,14 @@ class EkycController extends Controller
 
     public function storeStep3(Request $request)
     {
+        // jika sudah disimpan, maka akan secra otomatis
+        $data = EkycRegistration::where('user_id', auth()->id())->first();
+
+        if ($data && $data->status == 'submitted') {
+            return redirect()->route('ekyc.step4')
+                ->with('info', 'Data sudah final, tidak bisa diubah lagi.');
+        }
+
         $request->validate([
             'asal_sd' => 'nullable|string|max:255',
             'asal_smp' => 'nullable|string|max:255',
@@ -123,30 +146,100 @@ class EkycController extends Controller
     }
 
     // step4
-        public function showStep4()
+    public function showStep4()
     {
-    $data = \App\Models\EkycRegistration::where('user_id', auth()->id())->first();
+        $data = \App\Models\EkycRegistration::where('user_id', auth()->id())->first();
+        //return view('ekyc.step4', compact('data'));
 
-    // Ambil semua data alamat via model
-    $alamatList = MasterAlamat::all();
+        // Ambil semua data alamat via model
+        $alamatList = MasterAlamat::all();
 
-    // Ambil provinsi untuk dropdown pertama
-    $provinsiList = MasterAlamat::select('provinsi')->distinct()->pluck('provinsi');
-    $kotaList = [];
-    $kecamatanList = [];
+        // Ambil provinsi unik untuk dropdown pertama
+        $data = EkycRegistration::where('user_id', auth()->id())->first();
+        $provinsiList = MasterAlamat::select('provinsi')->distinct()->pluck('provinsi');
+        $kotaList = [];
+        $kecamatanList = [];
 
-    if ($data && $data->provinsi) {
-        $kotaList = MasterAlamat::where('provinsi', $data->provinsi)
-            ->select('kota')->distinct()->pluck('kota');
+        if ($data && $data->provinsi) {
+            $kotaList = MasterAlamat::where('provinsi', $data->provinsi)
+                        ->select('kota')->distinct()->pluck('kota');
+        }
+
+        if ($data && $data->kota) { 
+            $kecamatanList = Masteralamat::where('kota', $data->kota)
+                        ->select('kecamatan')->distinct()->pluck('kecamatan');
+        }
+
+        // $data->save();
+        return view('ekyc.step4', compact('data', 'alamatList', 'provinsiList', 'kotaList', 'kecamatanList'));
+    }
+        
+     // Simpan data Step 4
+    public function storeStep4(Request $request)
+    {
+        // jika sudah disimpan, maka akan secra otomatis
+        $data = EkycRegistration::where('user_id', auth()->id())->first();
+
+        if ($data && $data->status == 'submitted') {
+            return redirect()->route('ekyc.step5')
+                ->with('info', 'Data sudah final, tidak bisa diubah lagi.');
+        }
+
+        $request->validate([
+            'alamatDomisili' => 'nullable|string|max:255',
+            'provinsi' => 'nullable|string|max:100',
+            'kota' => 'nullable|string|max:100',
+            'kecamatan' => 'nullable|string|max:100',
+            'kode_pos' => 'nullable|string|max:10',
+            'nama_ibu_kandung' => 'nullable|string|max:100',
+            'referensi_sumber' => 'nullable|string|max:100',
+        ]);
+
+        // Ambil dara ekyc milik user login
+        $data = \App\Models\EkycRegistration::where('user_id', auth()->id())->first();
+
+        if (!$data) {
+            return redirect()->route('ekyc.step4')->with('error', 'data eKYC tidak ditemukan');
+        }
+
+        $data = \App\Models\EkycRegistration::where('user_id', auth()->id())->first();
+
+        $data->alamatDomisili = $request->alamatDomisili;
+        $data->provinsi = $request->provinsi;
+        $data->kota = $request->kota;
+        $data->kecamatan = $request->kecamatan;
+        $data->kode_pos = $request->kode_pos;
+        $data->nama_ibu_kandung = $request->nama_ibu_kandung;
+        $data->referensi_sumber = $request->referensi_sumber;
+
+        $data->save();
+
+        // return redirect()->route('ekyc.step4')->with('success', 'Data domisili & referensi Berhasil Disimpan');
+
+        $data->fill($request->all());
+        $data->status = 'submitted';
+        $data->save();
+
+        // Arahkan ke halaman sukses (step 5)
+        return redirect()->route('ekyc.step5')->with('success', 'Registrasi eKYC Anda telah selesai!');
     }
 
-    if ($data && $data->kota) {
-        $kecamatanList = MasterAlamat::where('kota', $data->kota)
-            ->select('kecamatan')->distinct()->pluck('kecamatan');
-    }
+    public function step5()
+    {
+        $data = EkycRegistration::where('user_id', auth()->id())->first();
 
-    return view('ekyc.step4', compact('data', 'alamatList', 'provinsiList', 'kotaList', 'kecamatanList'));
+        if (!$data) {
+            return redirect()->route('ekyc.step1')->with('error', 'Data eKYC tidak ditemukan');
+        }
+
+        // Pastikan hanya user dengan status selesai yang bisa melihat halaman ini
+        if ($data->status !== 'submitted') {
+            return redirect()->route('ekyc.step4')->with('error', 'Lengkapi data terlebih dahulu sebelum menyelesaikan eKYC');
+        }
+
+        return view('ekyc.step5', compact('data'))
+        ->with('success', 'Registrasi eKYC Anda telah selesai!');
+
 }
-
 
 }
