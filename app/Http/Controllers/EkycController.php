@@ -170,6 +170,26 @@ class EkycController extends Controller
                         ->select('kecamatan')->distinct()->pluck('kecamatan');
         }
 
+        // Tugas 2: Tambahkan logika untuk menampilkan status registrasi
+        $statusMessage = null;
+        if ($data) {
+            if ($data->status === 'accepted') {
+                $statusMessage = '✅ Registrasi Anda telah diterima (Accepted).';
+            } elseif ($data->status === 'rejected') {
+                $statusMessage = '❌ Maaf, registrasi Anda ditolak (Rejected).';
+            }
+        }
+
+        // Selesai Tugas 2``
+        return view('ekyc.step4', compact(
+            'data',
+            'alamatList',
+            'provinsiList',
+            'kotaList',
+            'kecamatanList',
+            'statusMessage' // dikirim ke blade
+        ));
+
         // $data->save();
         return view('ekyc.step4', compact('data', 'alamatList', 'provinsiList', 'kotaList', 'kecamatanList'));
     }

@@ -2,6 +2,23 @@
     <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow mt-8 text-center">
         <h2 class="text-xl font-semibold mb-4 text-green-700">E-KYC Selesai ✅</h2>
 
+         {{-- Tambahkan informasi status registrasi --}}
+        @if ($data->status == 'accepted')
+            <div class="bg-green-100 text-green-700 p-3 mb-4 rounded">
+                ✅ Selamat! Registrasi eKYC Anda telah <strong>DITERIMA</strong>.
+            </div>
+        @elseif ($data->status == 'rejected')
+            <div class="bg-red-100 text-red-700 p-3 mb-4 rounded">
+                ❌ Maaf, registrasi eKYC Anda <strong>DITOLAK</strong>.<br>
+                Silakan periksa kembali data dan unggahan Anda.
+            </div>
+        @else
+            <div class="bg-blue-100 text-blue-700 p-3 mb-4 rounded">
+                ⏳ Data eKYC Anda sedang dalam proses verifikasi oleh tim kami.
+            </div>
+        @endif
+        {{-- Akhir tambahan status --}}
+
         @if (session('success'))
             <div class="bg-green-100 text-green-700 p-3 mb-4 rounded">
                 {{ session('success') }}

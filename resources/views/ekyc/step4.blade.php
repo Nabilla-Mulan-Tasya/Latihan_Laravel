@@ -4,6 +4,17 @@
             Step 4 | Alamat Domisili & Referensi Pendaftaran
         </h2>
 
+    {{-- Tampilkan Informasi Status Registrasi --}}
+        @if (isset($statusMessage))
+            <div class="p-3 mb-4 rounded 
+                @if ($data->status === 'accepted') bg-green-100 text-green-700 border border-green-300 
+                @elseif ($data->status === 'rejected') bg-red-100 text-red-700 border border-red-300 
+                @endif">
+                {{ $statusMessage }}
+            </div>
+        @endif
+        {{-- Selesai --}}
+
         @if (session('success'))
             <div class="bg-green-100 text-green-700 p-3 mb-4 rounded">
                 {{ session('success') }}

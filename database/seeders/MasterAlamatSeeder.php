@@ -11,7 +11,7 @@ class MasterAlamatSeeder extends Seeder
         [
         'provinsi' => 'DKI Jakarta',
         'kota' => 'Jakarta Pusat',
-        'kecamatan' => 'Menteng',
+        'kecamatan' => 'Senayan',
         'kode_pos' => '10310',
         'created_at' => now(),
         'updated_at' => now(),
@@ -19,7 +19,7 @@ class MasterAlamatSeeder extends Seeder
 [
         'provinsi' => 'Jawa Barat',
         'kota' => 'Bandung',
-        'kecamatan' => 'Coblong',
+        'kecamatan' => 'Ciamis',
         'kode_pos' => '40131',
         'created_at' => now(),
         'updated_at' => now(),
@@ -27,7 +27,7 @@ class MasterAlamatSeeder extends Seeder
 [
         'provinsi' => 'Jawa Tengah',
         'kota' => 'Semarang',
-        'kecamatan' => 'Banyumanik',
+        'kecamatan' => 'Banyuwangi',
         'kode_pos' => '50263',
         'created_at' => now(),
         'updated_at' => now(),
