@@ -22,8 +22,30 @@
             </nav>
 
             <div class="flex gap-3">
-                <a href="#login" class="px-4 py-2 text-blue-600 font-semibold">Login</a>
-                <a href="#daftar" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700">Daftar</a>
+                @if (Route::has('login'))
+            <nav class="flex items-center justify-end gap-4">
+                @auth
+                    <a href="{{ url('/dashboard') }}"
+                    class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700">
+                        Dashboard
+                    </a>
+                @else
+                    <a href="{{ route('login') }}"
+                    class="px-4 py-2 text-blue-600 font-semibold">
+                        Log in
+                    </a>
+
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700">
+                            Register
+                        </a>
+                    @endif
+                @endauth
+            </nav>
+        @endif
+                <!-- <a href="#login" class="px-4 py-2 text-blue-600 font-semibold">Login</a>
+                <a href="#daftar" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700">Daftar</a> -->
             </div>
         </div>
     </header>
@@ -44,17 +66,23 @@
                 </p>
 
                 <div class="flex gap-4">
-                    <a href="#daftar" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold text-lg hover:bg-blue-700 transition">Daftar Sekarang</a>
+                    @if (Route::has('register'))
+                    <a 
+                        href="{{ route('register') }}"
+                        class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold text-lg hover:bg-blue-700">
+                        Daftar Sekarang
+                    </a>
+                @endif
+                    <!-- <a href="#daftar" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold text-lg hover:bg-blue-700 transition">Daftar Sekarang</a> -->
                     <a href="#program" class="px-6 py-3 border border-blue-600 text-blue-600 rounded-lg font-semibold text-lg hover:bg-blue-50 transition">Lihat Program</a>
                 </div>
             </div>
 
-            <!-- Image -->
-            <div class="flex justify-center">
-                <img src="https://lp3i.ac.id/wp-content/uploads/2023/06/hero_lp3i.png"
-                     alt="Mahasiswa LP3I"
-                     class="w-full max-w-xl object-cover drop-shadow-xl" />
-            </div>
+           <!-- Image -->
+        <div class="flex justify-center">
+            <img src="{{ asset('storage/image/landing/hero-lp3i.jpg') }}" alt="Mahasiswa LP3I" 
+            class="w-full max-w-xl object-cover rounded-xl shadow-lg" />
+        </div>
         </div>
     </section>
 
@@ -99,8 +127,11 @@
                 </p>
             </div>
 
-            <img src="https://lp3i.ac.id/wp-content/uploads/2023/06/lp3i-campus.png"
-                 class="rounded-xl shadow-lg" />
+        <div>
+            <img src="{{ asset('storage/image/landing/mahasiswa-lp3i.png') }}" 
+                class="rounded-xl shadow-lg" />
+        </div>
+
         </div>
     </section>
 
