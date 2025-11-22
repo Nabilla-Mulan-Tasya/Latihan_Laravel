@@ -43,6 +43,56 @@
                             class="block px-4 py-2 hover:bg-gray-200 {{ request()->routeIs('admin.*') ? 'bg-gray-200 font-semibold' : '' }}">
                         EKYC Registration
                         </a>
+                        {{-- Landing Page Group --}}
+                        <div x-data="{ open: {{ request()->is('admin/landing*') ? 'true' : 'false' }} }" class="mt-2">
+
+                            {{-- Parent Item --}}
+                            <button @click="open = !open"
+                                class="w-full flex items-center justify-between px-4 py-2 hover:bg-gray-200
+                                    {{ request()->is('admin/landing*') ? 'bg-gray-200 font-semibold' : '' }}">
+                                <span>Landing Settings</span>
+
+                                <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 9l6 6 6-6" />
+                                </svg>
+
+                                <svg x-show="open" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M18 15l-6-6-6 6" />
+                                </svg>
+                            </button>
+
+                            {{-- Collapsible Menu --}}
+                            <div x-show="open" x-transition class="pl-6 space-y-1">
+
+                                <a href="{{ route('admin.landing.settings.index') }}"
+                                class="block px-4 py-2 hover:bg-gray-200
+                                {{ request()->is('admin/landing/settings*') ? 'bg-gray-200 font-semibold' : '' }}">
+                                ⚙ Settings
+                                </a>
+
+                                <a href="{{ route('admin.landing.navigation.index') }}"
+                                class="block px-4 py-2 hover:bg-gray-200
+                                {{ request()->is('admin/landing/navigation*') ? 'bg-gray-200 font-semibold' : '' }}">
+                                📌 Navigation
+                                </a>
+
+                                <a href="{{ route('admin.landing.program.index') }}"
+                                class="block px-4 py-2 hover:bg-gray-200
+                                {{ request()->is('admin/landing/programs*') ? 'bg-gray-200 font-semibold' : '' }}">
+                                🎓 Program Pendidikan
+                                </a>
+
+                                <a href="{{ route('admin.landing.footer.index') }}"
+                                class="block px-4 py-2 hover:bg-gray-200
+                                {{ request()->is('admin/landing/footer*') ? 'bg-gray-200 font-semibold' : '' }}">
+                                📄 Footer
+                                </a>
+                            </div>
+                        </div>
                     @endif
                 </nav>
             </aside>
