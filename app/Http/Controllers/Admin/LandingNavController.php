@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\LandingNavLink;
 use Illuminate\Http\Request;
 
@@ -9,8 +10,13 @@ class LandingNavController extends Controller
 {
     public function index()
     {
-        $navLinks = LandingNavLink::orderBy('position')->get();
-        return view('admin.landing.navigation.index', compact('navLinks'));
+        $items = LandingNavLink::orderBy('position')->get();
+        return view('admin.landing.nav.index', compact('items'));
+    }
+
+    public function create()
+    {
+        return view('admin.landing.nav.create');
     }
 
     public function store(Request $request)
@@ -21,8 +27,8 @@ class LandingNavController extends Controller
 
     public function update(Request $request, $id)
     {
-        $link = LandingNavLink::findOrFail($id);
-        $link->update($request->only(['label', 'url', 'position', 'status']));
+        $item = LandingNavLink::findOrFail($id);
+        $item->update($request->only(['label', 'url', 'position', 'status']));
 
         return redirect()->back()->with('success', 'Navigation link updated successfully.');
     }

@@ -50,7 +50,7 @@
                             <button @click="open = !open"
                                 class="w-full flex items-center justify-between px-4 py-2 hover:bg-gray-200
                                     {{ request()->is('admin/landing*') ? 'bg-gray-200 font-semibold' : '' }}">
-                                <span>Landing Settings</span>
+                                <span>📑Landing Settings</span>
 
                                 <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-none"
                                     viewBox="0 0 24 24" stroke="currentColor">
@@ -83,7 +83,7 @@
                                 <a href="{{ route('admin.landing.program.index') }}"
                                 class="block px-4 py-2 hover:bg-gray-200
                                 {{ request()->is('admin/landing/programs*') ? 'bg-gray-200 font-semibold' : '' }}">
-                                🎓 Program Pendidikan
+                                🎓 Program Studi
                                 </a>
 
                                 <a href="{{ route('admin.landing.footer.index') }}"
