@@ -6,13 +6,13 @@ use App\Models\LandingSetting;
 use App\Models\LandingProgram;
 use App\Models\LandingNavLink;
 use App\Models\LandingFooterLink;
+use App\Models\LandingTentang;
 use Illuminate\Support\Facades\Cache;
 
 class LandingController extends Controller
 {
     public function index()
     {
-        // Ambil settings sebagai array key-value
         $landing = Cache::remember('landing_settings', 60, function () {
             return LandingSetting::pluck('value', 'key')->toArray();
         });
@@ -48,6 +48,21 @@ class LandingController extends Controller
                 ->get();
         });
 
-        return view('welcome', compact('landing', 'programs', 'navigation', 'footer', 'footerNav'));
+        
+        $tentangs = Cache::remember('landing_tentangs', 60, function () {
+            return LandingTentang::where('status', 1)
+                ->orderBy('key')
+                ->pluck('value', 'key')
+                ->toArray();       
+        });
+
+        return view('welcome', compact(
+            'landing',
+            'programs',
+            'navigation',
+            'footer',
+            'footerNav',
+            'tentangs',
+        ));
     }
 }

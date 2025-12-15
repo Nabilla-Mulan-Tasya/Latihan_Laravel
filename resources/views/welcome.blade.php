@@ -132,26 +132,25 @@
         <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
 
             <div>
-                <h3 class="text-3xl font-bold text-gray-900 mb-6">Tentang LP3I</h3>
+                <h3 class="text-3xl font-bold text-gray-900 mb-6">
+                    {{ $tentangs['tentangs_title'] ?? 'Tentang LP3I' }}
+                </h3>
+
                 <p class="text-gray-600 leading-relaxed mb-4">
-                    LP3I adalah lembaga pendidikan vokasi yang telah berdiri lebih dari 30 tahun,
-                    berfokus pada pendidikan yang langsung terhubung dengan dunia kerja.
+                    {{ $tentangs['tentangs_subtitle_1'] ?? ' LP3I adalah lembaga pendidikan vokasi yang telah berdiri lebih dari 30 tahun,
+                        berfokus pada pendidikan yang langsung terhubung dengan dunia kerja.' }}
                 </p>
 
                 <p class="text-gray-600 leading-relaxed">
-                    Dengan kurikulum berbasis industri, dosen praktisi, dan jaringan perusahaan luas,
-                    LP3I telah membantu ribuan lulusan untuk siap bekerja sejak semester awal.
+                    {{ $tentangs['tentangs_subtitle_2'] ?? ' Dengan kurikulum berbasis industri, dosen praktisi, dan jaringan perusahaan luas,
+                        LP3I telah membantu ribuan lulusan untuk siap bekerja sejak semester awal.' }}
                 </p>
             </div>
 
-        <div>
-            <img src="{{ asset('uploads/landing/mahasiswa-lp3i.png') }}" 
-                class="rounded-xl shadow-lg" />
-
-            <!-- <img src="{{ asset('storage/image/landing/mahasiswa-lp3i.png') }}" 
-                class="rounded-xl shadow-lg" /> -->
-        </div>
-
+            <div>
+                <img src="{{ asset($tentangs['tentangs_image'] ?? 'uploads/landing/mahasiswa-lp3i.png') }}" alt="Tentang LP3I"
+                    class="rounded-xl shadow-lg"/>
+            </div>
         </div>
     </section>
 

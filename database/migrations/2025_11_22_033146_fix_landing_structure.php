@@ -40,6 +40,13 @@ return new class extends Migration
             }
         });
 
+        // Fix landing_settings
+        Schema::table('landing_tentangs', function (Blueprint $table) {
+            if (!Schema::hasColumn('landing_tentangs', 'status')) {
+                $table->boolean('status')->default(1)->after('type')->index();
+            }
+        });
+
         // Fix landing_footer_links
         Schema::table('landing_footer_links', function (Blueprint $table) {
             if (!Schema::hasColumn('landing_footer_links', 'status')) {

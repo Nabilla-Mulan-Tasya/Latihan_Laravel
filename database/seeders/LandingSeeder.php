@@ -7,6 +7,7 @@ use App\Models\LandingSetting;
 use App\Models\LandingNavLink;
 use App\Models\LandingProgram;
 use App\Models\LandingFooterLink;
+use App\Models\LandingTentang;
 
 class LandingSeeder extends Seeder
 {
@@ -65,6 +66,23 @@ class LandingSeeder extends Seeder
                 ]
             );
         }
+        
+         /** =============================
+         *  LANDING TENTANGS LP3I (Tentangs Section)
+         *  ============================= */
+        $tentangs = [
+            ['tentangs_title', 'Tentang LP3I', 'text'],
+            ['tentangs_subtitle_1', 'LP3I adalah lembaga pendidikan vokasi yang telah berdiri lebih dari 30 tahun, berfokus pada pendidikan yang langsung terhubung dengan dunia kerja.', 'text'],
+            ['tentangs_subtitle_2', 'Dengan kurikulum berbasis industri, dosen praktisi, dan jaringan perusahaan luas, LP3I telah membantu ribuan lulusan untuk siap bekerja sejak semester awal.', 'text'],
+            ['tentangs_image', 'landing/mahasiswa-lp3i.png', 'image'],
+        ];
+
+        foreach ($tentangs as $item) {
+            LandingTentang::updateOrCreate(
+                ['key' => $item[0]],
+                ['value' => $item[1], 'type' => $item[2]]
+            );
+        }  
 
         /** =============================
          *  FOOTER LINKS

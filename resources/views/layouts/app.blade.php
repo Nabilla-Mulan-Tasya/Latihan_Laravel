@@ -77,7 +77,7 @@
                                 <a href="{{ route('admin.landing.navigation.index') }}"
                                 class="block px-4 py-2 hover:bg-gray-200
                                 {{ request()->is('admin/landing/navigation*') ? 'bg-gray-200 font-semibold' : '' }}">
-                                📌 Navigation
+                                📌 Menu Navigasi
                                 </a>
 
                                 <a href="{{ route('admin.landing.program.index') }}"
@@ -91,6 +91,13 @@
                                 {{ request()->is('admin/landing/footer*') ? 'bg-gray-200 font-semibold' : '' }}">
                                 📄 Footer
                                 </a>
+
+                                <a href="{{ route('admin.landing.tentang.index') }}"
+                                class="block px-4 py-2 hover:bg-gray-200
+                                {{ request()->is('admin/landing/tentang*') ? 'bg-gray-200 font-semibold' : '' }}">
+                                💡 Kelola Tentang
+                                </a>
+
                             </div>
                         </div>
                     @endif

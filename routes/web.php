@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\EkycAdminController;
 use App\Http\Controllers\LandingController;
 
 // LANDING PAGE 
+use App\Http\Controllers\Admin\LandingTentangController;
 use App\Http\Controllers\Admin\LandingSettingController;
 use App\Http\Controllers\Admin\LandingNavController;
 use App\Http\Controllers\Admin\LandingProgramController;
@@ -73,7 +74,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('navigation', LandingNavController::class)->except(['show']);
         Route::resource('program',    LandingProgramController::class)->except(['show']);
         Route::resource('footer',     LandingFooterController::class)->except(['show']);
-
+        Route::resource('tentang', LandingTentangController::class)->only(['index','store','update','edit']);
+        
         Route::post('footer/reorder',       [LandingFooterController::class, 'reorder']);
         Route::post('footer/[id]/status',   [LandingFooterController::class, 'toggleStatus']);
     });
