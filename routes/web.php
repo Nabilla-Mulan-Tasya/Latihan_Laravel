@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\LandingSettingController;
 use App\Http\Controllers\Admin\LandingNavController;
 use App\Http\Controllers\Admin\LandingProgramController;
 use App\Http\Controllers\Admin\LandingFooterController;
+use App\Http\Controllers\Admin\LandingTentangController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -62,6 +63,11 @@ Route::middleware('auth')->group(function () {
         Route::resource('footer',   LandingFooterController::class)->except(['show']);
         Route::post('footer/reorder', [LandingFooterController::class, 'reorder'])->name('admin.landing.footer.reorder');
         Route::patch('footer/{id}/status', [LandingFooterController::class, 'toggleStatus'])->name('admin.landing.footer.toggleStatus');
+        
+        Route::get('/tentang', [LandingTentangController::class, 'index'])->name('tentang.index');
+        Route::post('/tentang', [LandingTentangController::class, 'store'])->name('tentang.store');
+        Route::put('/tentang/{id}', [LandingTentangController::class, 'update'])->name('tentang.update');
+
     });
 
 });

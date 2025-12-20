@@ -91,6 +91,12 @@
                                     📄 Footer
                                 </a>
 
+                                <a href="{{ route('admin.landing.tentang.index') }}"
+                                    class="block px-4 py-2 hover:bg-gray-200
+                                    {{ request()->routeIs('admin.landing.tentang.*') ? 'bg-gray-200 font-semibold' : '' }}">
+                                    💡 Tentang LP3I
+                                </a>
+
                             </div>
                         </div>
 

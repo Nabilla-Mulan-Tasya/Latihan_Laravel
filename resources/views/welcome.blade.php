@@ -116,6 +116,28 @@
     <section id="tentang" class="py-20 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
             <div>
+                <h3 class="text-3xl font-bold text-gray-900 mb-6">
+                    {{ $tentangs['tentang_judul'] ?? 'Tentang LP3I' }}
+                </h3>
+
+                <p class="text-gray-600 leading-relaxed whitespace-pre-line">
+                    {{ $tentangs['tentang_deskripsi'] ?? '' }}
+                </p>
+            </div>
+
+            <div>
+                <img 
+                    src="{{ asset('storage/' . ($tentangs['tentang_gambar'] ?? '')) }}"
+                    class="rounded-xl shadow-lg" alt="Tentang LP3I">
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG LP3I -->
+    <!-- konten : tentang -->
+    <!-- <section id="tentang" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+            <div>
                 <h3 class="text-3xl font-bold text-gray-900 mb-6">Tentang LP3I</h3>
                 <p class="text-gray-600 leading-relaxed mb-4">
                     LP3I adalah lembaga pendidikan vokasi yang telah berdiri lebih dari 30 tahun,
@@ -130,7 +152,7 @@
                 <img src="{{ asset('uploads/landing/tentang-lp3i.jpeg') }}" class="rounded-xl shadow-lg"/>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <!-- FOOTER -->
     <!-- konten : footer -->

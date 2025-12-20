@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
             KelasSeeder::class,
             LandingSeeder::class,
             MasterAlamatSeeder::class,
+            LandingTentangSeeder::class,
         ]);
     }
 }
